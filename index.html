@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JamilTrix — Premium Web Templates</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050508;
+    --surface: #0d0d14;
+    --card: #11111c;
+    --border: rgba(255,255,255,0.06);
+    --accent: #7c5cfc;
+    --accent2: #fc5c9c;
+    --accent3: #5cf4fc;
+    --gold: #f5c842;
+    --text: #f0eeff;
+    --muted: #7a7a9a;
+    --glow: rgba(124,92,252,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ---- BACKGROUND ---- */
+  .bg-mesh {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(124,92,252,0.13) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 90% 100%, rgba(252,92,156,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 50% 50%, rgba(92,244,252,0.05) 0%, transparent 70%);
+  }
+
+  /* floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .orb1 { width: 420px; height: 420px; background: var(--accent); top: -100px; left: -100px; animation-duration: 20s; }
+  .orb2 { width: 300px; height: 300px; background: var(--accent2); bottom: 100px; right: -80px; animation-duration: 16s; animation-delay: -5s; }
+  .orb3 { width: 250px; height: 250px; background: var(--accent3); top: 40%; left: 50%; animation-duration: 22s; animation-delay: -9s; }
+
+  @keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 60px) scale(1.1); }
+  }
+
+  /* ---- NOISE OVERLAY ---- */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ---- LAYOUT ---- */
+  .wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 0;
+    background: rgba(5,5,8,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+  }
+  .nav-badge {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    padding: 160px 0 80px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(124,92,252,0.12);
+    border: 1px solid rgba(124,92,252,0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #a98fff;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 .line2 {
+    background: linear-gradient(90deg, var(--accent), var(--accent2) 50%, var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 1.08rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 60px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--text), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; letter-spacing: 0.05em; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- SECTION HEADER ---- */
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .section-header p {
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  /* ---- GRID ---- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    padding-bottom: 100px;
+  }
+
+  /* ---- CARD ---- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(.22,1,.36,1), border-color 0.3s, box-shadow 0.3s;
+    animation: fadeUp 0.6s ease both;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(124,92,252,0.35);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(124,92,252,0.15), 0 0 40px rgba(124,92,252,0.08);
+  }
+
+  /* card glow on hover */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(124,92,252,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+  .card:hover::before { opacity: 1; }
+
+  /* card top accent bar */
+  .card-accent-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 20px 20px 0 0;
+  }
+  .card:hover .card-accent-bar { opacity: 1; }
+
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .tag-hot { background: rgba(252,92,92,0.15); color: #ff7a7a; border: 1px solid rgba(252,92,92,0.2); }
+  .tag-new { background: rgba(92,252,156,0.12); color: #5cfca0; border: 1px solid rgba(92,252,156,0.2); }
+  .tag-premium { background: rgba(245,200,66,0.12); color: var(--gold); border: 1px solid rgba(245,200,66,0.2); }
+  .tag-popular { background: rgba(124,92,252,0.15); color: #b09fff; border: 1px solid rgba(124,92,252,0.2); }
+
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .card-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .feature-chip {
+    font-size: 0.72rem;
+    color: rgba(240,238,255,0.45);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: all 0.25s cubic-bezier(.22,1,.36,1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-preview {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    color: var(--text);
+  }
+  .btn-preview:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(255,255,255,0.15);
+    transform: scale(1.02);
+  }
+
+  .btn-buy {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(124,92,252,0.3);
+  }
+  .btn-buy:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 28px rgba(124,92,252,0.45);
+    filter: brightness(1.08);
+  }
+
+  .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 48px 24px;
+    border-top: 1px solid var(--border);
+  }
+  footer p {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  footer strong {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ---- SCROLL REVEAL ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---- CURSOR GLOW ---- */
+  .cursor-glow {
+    position: fixed;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(circle, rgba(124,92,252,0.06) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: left 0.12s ease, top 0.12s ease;
+  }
+
+  @media (max-width: 640px) {
+    .hero-stats { gap: 24px; }
+    .grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">JamilTrix</a>
+    <span class="nav-badge">Premium Templates</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrapper">
+    <div class="hero-eyebrow">✦ 2025–2026 Collection</div>
+    <h1>
+      Premium Web Templates<br>
+      <span class="line2">That Actually Sell.</span>
+    </h1>
+    <p>Handcrafted, conversion-optimized HTML templates for developers, agencies & creatives. Stand out. Ship fast.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Templates</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Pure HTML/CSS</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2026</div>
+        <div class="stat-label">Design Ready</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section>
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <h2>Browse All Templates</h2>
+      <p>Click Preview to explore live — or Buy Now to own it forever.</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- 1. Dev Portfolio -->
+      <div class="card reveal" style="animation-delay:0.05s">
+        <div class="card-accent-bar"></div>
+        <div class="card-icon" style="background:linear-gradient(135deg,#1a1030,#2a1a50)">🖥️</div>
+        <div class="card-tags">
+          <span class="tag tag-hot">🔥 Bestseller</span>
+          <span class="tag tag-premium">💎 Premium</span>
+        </div>
+        <h3>Dev.Portfolio</h3>
+        <p>Modern 3D Glassmorphism developer portfolio. Instantly commands attention with bold depth and futuristic glass layers.</p>
+        <div class="card-features">
+          <span class="feature-chip">3D Effects</span>
+          <span class="feature-chip">Glassmorphism</span>
+          <span class="feature-chip">Dark Mode</span>
+          <span class="feature-chip">Responsive</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://jamil478.github.io/Modern-3D-Glassmorphism-Developer-Portfolio-Template/" target="_blank" class="btn btn-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </a>
+          <a href="https://jamiltrix.gumroad.com/l/xemhza" target="_blank" class="btn btn-buy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Alex Morgan -->
+      <div class="card reveal" style="animation-delay:0.10s">
+        <div class="card-accent-bar"></div>
+        <div class="card-icon" style="background:linear-gradient(135deg,#200a20,#3d1040)">🎨</div>
+        <div class="card-tags">
+          <span class="tag tag-new">✨ New</span>
+          <span class="tag tag-popular">⭐ Popular</span>
+        </div>
+        <h3>Alex Morgan</h3>
+        <p>Creative developer portfolio with immersive animations and a bold editorial layout that makes your work impossible to ignore.</p>
+        <div class="card-features">
+          <span class="feature-chip">Editorial Layout</span>
+          <span class="feature-chip">Smooth Scroll</span>
+          <span class="feature-chip">Bold Typography</span>
+          <span class="feature-chip">Interactive</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://jamil478.github.io/Alex-Morgan-Creative-Developer/" target="_blank" class="btn btn-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </a>
+          <a href="https://jamiltrix.gumroad.com/l/3d-portfolio-template" target="_blank" class="btn btn-buy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. NEXUS.ECO -->
+      <div class="card reveal" style="animation-delay:0.15s">
+        <div class="card-accent-bar"></div>
+        <div class="card-icon" style="background:linear-gradient(135deg,#062020,#0a3a2a)">🤖</div>
+        <div class="card-tags">
+          <span class="tag tag-hot">🔥 Trending</span>
+          <span class="tag tag-new">✨ New</span>
+        </div>
+        <h3>NEXUS.ECO</h3>
+        <p>AI-powered portfolio template with a futuristic eco-tech aesthetic. Perfect for AI researchers, tech founders & innovators.</p>
+        <div class="card-features">
+          <span class="feature-chip">AI Aesthetic</span>
+          <span class="feature-chip">Eco-Tech</span>
+          <span class="feature-chip">Particle BG</span>
+          <span class="feature-chip">Futuristic</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://jamil478.github.io/nexus-ai-portfolio/" target="_blank" class="btn btn-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </a>
+          <a href="https://jamiltrix.gumroad.com/l/nexus-ai-portfolio" target="_blank" class="btn btn-buy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+      <!-- 4. Notion OS -->
+      <div class="card reveal" style="animation-delay:0.20s">
+        <div class="card-accent-bar"></div>
+        <div class="card-icon" style="background:linear-gradient(135deg,#181818,#282828)">📋</div>
+        <div class="card-tags">
+          <span class="tag tag-popular">⭐ Popular</span>
+          <span class="tag tag-premium">💎 Premium</span>
+        </div>
+        <h3>Notion OS</h3>
+        <p>Minimal, clean OS-inspired portfolio. Elegant, distraction-free design that lets your content breathe and command focus.</p>
+        <div class="card-features">
+          <span class="feature-chip">Minimal Design</span>
+          <span class="feature-chip">OS Inspired</span>
+          <span class="feature-chip">Clean Layout</span>
+          <span class="feature-chip">Fast Load</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://jamil478.github.io/Notion-OS-/" target="_blank" class="btn btn-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </a>
+          <a href="https://jamiltrix.gumroad.com/l/apotq" target="_blank" class="btn btn-buy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+      <!-- 5. AURA FEMME -->
+      <div class="card reveal" style="animation-delay:0.25s">
+        <div class="card-accent-bar"></div>
+        <div class="card-icon" style="background:linear-gradient(135deg,#2a0a1a,#401828)">🌸</div>
+        <div class="card-tags">
+          <span class="tag tag-new">✨ New</span>
+          <span class="tag tag-premium">💎 Premium</span>
+        </div>
+        <h3>AURA FEMME</h3>
+        <p>Sophisticated feminine portfolio with soft gradients, elegant curves and an unmistakable luxury brand presence.</p>
+        <div class="card-features">
+          <span class="feature-chip">Elegant Design</span>
+          <span class="feature-chip">Soft Palette</span>
+          <span class="feature-chip">Luxury Feel</span>
+          <span class="feature-chip">Brand Ready</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://jamil478.github.io/AURA-FEMME/" target="_blank" class="btn btn-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </a>
+          <a href="https://jamiltrix.gumroad.com/l/aura-femme-template" target="_blank" class="btn btn-buy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+      <!-- 6. AURA LUXURY -->
+      <div class="card reveal" style="animation-delay:0.30s">
+        <div class="card-accent-bar"></div>
+        <div class="card-icon" style="background:linear-gradient(135deg,#1a1408,#2a2010)">👑</div>
+        <div class="card-tags">
+          <span class="tag tag-hot">🔥 Bestseller</span>
+          <span class="tag tag-premium">💎 Luxury</span>
+        </div>
+        <h3>AURA LUXURY</h3>
+        <p>Gold-accented ultra-premium portfolio. Designed for high-end brands, luxury agencies & elite personal portfolios.</p>
+        <div class="card-features">
+          <span class="feature-chip">Gold Accents</span>
+          <span class="feature-chip">Ultra Premium</span>
+          <span class="feature-chip">High End</span>
+          <span class="feature-chip">Refined UX</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://jamil478.github.io/AURA-LUXURY/" target="_blank" class="btn btn-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </a>
+          <a href="https://jamiltrix.gumroad.com/l/bdpbs" target="_blank" class="btn btn-buy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+      <!-- 7. ZENITH -->
+      <div class="card reveal" style="animation-delay:0.35s">
+        <div class="card-accent-bar"></div>
+        <div class="card-icon" style="background:linear-gradient(135deg,#0a0a18,#101028)">🏛️</div>
+        <div class="card-tags">
+          <span class="tag tag-popular">⭐ Popular</span>
+        </div>
+        <h3>ZENITH</h3>
+        <p>Premium minimalist architecture website template. Clean geometry, sophisticated white space — built for architectural firms & studios.</p>
+        <div class="card-features">
+          <span class="feature-chip">Architecture</span>
+          <span class="feature-chip">Minimalist</span>
+          <span class="feature-chip">Studio Ready</span>
+          <span class="feature-chip">Geometric</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://jamil478.github.io/ZENITH/" target="_blank" class="btn btn-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </a>
+          <a href="https://jamiltrix.gumroad.com/l/PremiumMinimalistArchitectureWebsiteHTMLTemplate" target="_blank" class="btn btn-buy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+      <!-- 8. AXIOM -->
+      <div class="card reveal" style="animation-delay:0.40s">
+        <div class="card-accent-bar"></div>
+        <div class="card-icon" style="background:linear-gradient(135deg,#0a1020,#101828)">⚡</div>
+        <div class="card-tags">
+          <span class="tag tag-new">✨ New</span>
+          <span class="tag tag-popular">⭐ Popular</span>
+        </div>
+        <h3>AXIOM</h3>
+        <p>Bold, high-energy HTML template with sharp contrast and dynamic layout transitions — ideal for startups and tech products.</p>
+        <div class="card-features">
+          <span class="feature-chip">Bold Design</span>
+          <span class="feature-chip">Sharp Contrast</span>
+          <span class="feature-chip">Tech Product</span>
+          <span class="feature-chip">Startup Ready</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://jamil478.github.io/AXIOM/" target="_blank" class="btn btn-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </a>
+          <a href="https://jamiltrix.gumroad.com/l/Html-Templet" target="_blank" class="btn btn-buy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+      <!-- 9. ÆTHER -->
+      <div class="card reveal" style="animation-delay:0.45s">
+        <div class="card-accent-bar"></div>
+        <div class="card-icon" style="background:linear-gradient(135deg,#080818,#12102a)">🌌</div>
+        <div class="card-tags">
+          <span class="tag tag-hot">🔥 Hot</span>
+          <span class="tag tag-premium">💎 Premium</span>
+        </div>
+        <h3>ÆTHER</h3>
+        <p>Ethereal, cosmos-inspired website template with deep space visuals and fluid motion. Otherworldly and unforgettable.</p>
+        <div class="card-features">
+          <span class="feature-chip">Space Theme</span>
+          <span class="feature-chip">Fluid Motion</span>
+          <span class="feature-chip">Dark Aesthetic</span>
+          <span class="feature-chip">Immersive</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://jamil478.github.io/-THER/" target="_blank" class="btn btn-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </a>
+          <a href="https://jamiltrix.gumroad.com/l/WebsiteHTMLTemplate" target="_blank" class="btn btn-buy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+      <!-- 10. AETHER -->
+      <div class="card reveal" style="animation-delay:0.50s">
+        <div class="card-accent-bar"></div>
+        <div class="card-icon" style="background:linear-gradient(135deg,#0a0820,#140f38)">💫</div>
+        <div class="card-tags">
+          <span class="tag tag-new">✨ New</span>
+          <span class="tag tag-popular">⭐ Popular</span>
+        </div>
+        <h3>AETHER.</h3>
+        <p>Refined atmospheric portfolio with smooth gradient transitions and layered depth. Elegant, modern, and conversion-ready.</p>
+        <div class="card-features">
+          <span class="feature-chip">Atmospheric</span>
+          <span class="feature-chip">Gradients</span>
+          <span class="feature-chip">Layered Depth</span>
+          <span class="feature-chip">Modern</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://jamil478.github.io/AETHER/" target="_blank" class="btn btn-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </a>
+          <a href="https://jamiltrix.gumroad.com/l/kciwnt" target="_blank" class="btn btn-buy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+      <!-- 11. VANTAGE -->
+      <div class="card reveal" style="animation-delay:0.55s">
+        <div class="card-accent-bar"></div>
+        <div class="card-icon" style="background:linear-gradient(135deg,#0e1820,#162030)">📐</div>
+        <div class="card-tags">
+          <span class="tag tag-hot">🔥 Bestseller</span>
+          <span class="tag tag-premium">💎 Premium</span>
+        </div>
+        <h3>VANTAGE</h3>
+        <p>Strategic, high-converting website template with power layouts and bold visual hierarchy — built to impress clients instantly.</p>
+        <div class="card-features">
+          <span class="feature-chip">High Converting</span>
+          <span class="feature-chip">Bold Hierarchy</span>
+          <span class="feature-chip">Client Ready</span>
+          <span class="feature-chip">Professional</span>
+        </div>
+        <div class="card-actions">
+          <a href="https://jamil478.github.io/VANTAGE/" target="_blank" class="btn btn-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </a>
+          <a href="https://jamiltrix.gumroad.com/l/sbzgfh" target="_blank" class="btn btn-buy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <strong>JamilTrix</strong> · All templates handcrafted with ✦</p>
+</footer>
+
+<script>
+  // Cursor glow
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
